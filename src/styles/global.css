@@ -175,10 +175,8 @@ select:not([multiple]):not([size]), select[size="1"] {
    aux couleurs du pays ; l'échelle --color-accent-* du @theme porte la couleur forte. */
 html,body { overflow-x:clip; }
 body > header { background:#00732F !important; border-bottom:4px solid #C8102E !important; }
-body > header nav > div > a:first-child > svg { display:none; }
-body > header nav > div > a:first-child::before { content:""; width:36px; height:36px; flex:none; border-radius:8px; background:#fff url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNsaXBQYXRoIGlkPSJjIj48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSI3Ii8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjYykiPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0iIzAwNzMyRiIvPjxwYXRoIGQ9Ik0xMCA2NFYzMEMxMCAxNyAyMSA5IDMyIDNDNDMgOSA1NCAxNyA1NCAzMFY2NFoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjEgNjRWMzRDMjEgMjYgMjYgMjAgMzIgMTVDMzggMjAgNDMgMjYgNDMgMzRWNjRaIiBmaWxsPSIjQzgxMDJFIi8+PC9nPjwvc3ZnPg==) center/32px no-repeat; }
-body > header nav > div > a:first-child span:first-child { color:#fff !important; }
-body > header nav > div > a:first-child span + span { color:#FFFFFF !important; }
+body > header nav > div > a:first-child > div > span:first-child { color:#fff !important; }
+body > header nav > div > a:first-child > div > span + span { color:#FFFFFF !important; }
 body > header nav > div > div > div > a, body > header nav > div > div > a, body > header nav button { color:#fff !important; }
 body > header nav [class*="absolute"] { background:#fff !important; } body > header nav [class*="absolute"] a { color:#0f172a !important; }
 body > header nav #mobile-menu, body > header nav [id*="mobile"] { background:#fff !important; } body > header nav [id*="mobile"] a, body > header nav [id*="mobile"] button { color:#0f172a !important; }

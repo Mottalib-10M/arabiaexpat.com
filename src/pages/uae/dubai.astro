@@ -80,10 +80,10 @@ const breadcrumbs = [
     const util=s==='villa'?1100:s==='2bed'?800:600;
     const food=s==='villa'?3500:s==='2bed'?2800:2000;
     const total=rent+util+food;
-    document.getElementById('dxb-rent').textContent='AED '+rent.toLocaleString();
-    document.getElementById('dxb-util').textContent='AED '+util.toLocaleString();
-    document.getElementById('dxb-food').textContent='AED '+food.toLocaleString();
-    document.getElementById('dxb-total').textContent='AED '+total.toLocaleString();
+    document.getElementById('dxb-rent').textContent='AED '+rent.toLocaleString("en-US");
+    document.getElementById('dxb-util').textContent='AED '+util.toLocaleString("en-US");
+    document.getElementById('dxb-food').textContent='AED '+food.toLocaleString("en-US");
+    document.getElementById('dxb-total').textContent='AED '+total.toLocaleString("en-US");
     document.getElementById('dxb-result').classList.remove('hidden');
   }
   </script>

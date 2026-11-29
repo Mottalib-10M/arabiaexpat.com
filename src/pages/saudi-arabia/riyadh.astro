@@ -27,7 +27,7 @@ const breadcrumbs = [{ name: "Home", url: "https://arabiaexpat.com/" }, { name: 
   <form id="riyadhSave" class="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:grid-cols-1">
     <div>
       <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="rSal">Monthly salary (SAR)</label>
-      <input type="number" id="rSal" value="15000" min="1000" class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-sm" />
+      <input type="text" inputmode="decimal" data-montant id="rSal" value="15,000" class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-sm" />
     </div>
     <div>
       <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="rLife">Lifestyle</label>
@@ -93,6 +93,6 @@ const breadcrumbs = [{ name: "Home", url: "https://arabiaexpat.com/" }, { name: 
 <SourcesBlock sources={[{ name: "Riyadh Municipality", url: "https://www.alriyadh.gov.sa/" }, { name: "Vision 2030", url: "https://www.vision2030.gov.sa/" }]} />
 <RelatedLinks links={[{ label: "Saudi Expat Guide", href: "/saudi-arabia/guide/" }, { label: "Saudi Cost of Living", href: "/saudi-arabia/cost-of-living/" }, { label: "Dubai vs Riyadh", href: "/compare/dubai-vs-riyadh/" }, { label: "Saudi Arabia Visa Guide", href: "/saudi-arabia/visa-guide/" }, { label: "Jeddah City Guide", href: "/saudi-arabia/jeddah/" }]} />
 <script is:inline>
-function _calcRiyadh(){var s=parseInt(document.getElementById('rSal').value)||0,c=parseInt(document.getElementById('rLife').value),sv=s-c,r=s>0?((sv/s)*100).toFixed(1):0;document.getElementById('rResult').innerHTML=sv>0?'<strong>Monthly savings: SAR '+sv.toLocaleString()+' (~EUR '+(sv*0.24|0).toLocaleString()+')</strong><br><span class=\'text-xs text-gray-500\'>Savings rate: '+r+'%. Annual: SAR '+(sv*12).toLocaleString()+' (~EUR '+(sv*12*0.24|0).toLocaleString()+'). Zero income tax.</span>':'<span class=\'text-red-600\'>Expenses exceed salary.</span>';}
+function _calcRiyadh(){var s=parseInt(document.getElementById('rSal').value)||0,c=parseInt(document.getElementById('rLife').value),sv=s-c,r=s>0?((sv/s)*100).toFixed(1):0;document.getElementById('rResult').innerHTML=sv>0?'<strong>Monthly savings: SAR '+sv.toLocaleString("en-US")+' (~EUR '+(sv*0.24|0).toLocaleString("en-US")+')</strong><br><span class=\'text-xs text-gray-500\'>Savings rate: '+r+'%. Annual: SAR '+(sv*12).toLocaleString("en-US")+' (~EUR '+(sv*12*0.24|0).toLocaleString("en-US")+'). Zero income tax.</span>':'<span class=\'text-red-600\'>Expenses exceed salary.</span>';}
 </script>
 </GuideLayout>

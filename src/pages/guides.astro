@@ -163,9 +163,9 @@ const faqSchemaBlock = { "@context": "https://schema.org", "@type": "FAQPage", m
 <script is:inline>
 function _calcGuides(){var s=document.getElementById('snStage').value,guides={research:'Start with <a href=\'/guides/best-country-for-expats-gulf/\' class=\'text-teal-600 hover:underline\'>Best Country Comparison</a>, then check <a href=\'/uae/cost-of-living/\' class=\'text-teal-600 hover:underline\'>Cost of Living</a> guides and <a href=\'/uae/salaries/\' class=\'text-teal-600 hover:underline\'>UAE Salary Data</a>.',offer:'Review the <a href=\'/uae/visa-guide/\' class=\'text-teal-600 hover:underline\'>Visa Guide</a> for your country, check <a href=\'/uae/cost-of-living/\' class=\'text-teal-600 hover:underline\'>Cost of Living</a> to model savings, and use the <a href=\'/uae/salary-calculator/\' class=\'text-teal-600 hover:underline\'>UAE Salary Calculator</a>.',accepted:'Focus on <a href=\'/guides/driving-licence/\' class=\'text-teal-600 hover:underline\'>Driving Licence</a>, <a href=\'/guides/schools-education/\' class=\'text-teal-600 hover:underline\'>Schools</a> (apply now!), and your country\'s <a href=\'/uae/guide/\' class=\'text-teal-600 hover:underline\'>Comprehensive Guide</a>. Start document attestation immediately.',arrived:'Set up <a href=\'/guides/utilities-setup/\' class=\'text-teal-600 hover:underline\'>Utilities</a>, get a <a href=\'/guides/telecom-mobile/\' class=\'text-teal-600 hover:underline\'>Mobile Plan</a>, open a <a href=\'/guides/banking-expats-gulf/\' class=\'text-teal-600 hover:underline\'>Bank Account</a>, and convert your <a href=\'/guides/driving-licence/\' class=\'text-teal-600 hover:underline\'>Driving Licence</a>.',settled:'Browse by topic below or use our <a href=\'/glossary/\' class=\'text-teal-600 hover:underline\'>Glossary</a> for specific terms. Check <a href=\'/news/\' class=\'text-teal-600 hover:underline\'>News</a> for policy updates.'};document.getElementById('snResult').innerHTML=guides[s]||'';}
 </script>
-  <OfficialSources />
+  <OfficialSources class="py-10" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchemaBlock)} />
-  <section class="mx-auto max-w-3xl px-4 py-10">
+  <section class="py-10">
     <h2 class="mb-4 text-2xl font-bold">Frequently asked questions</h2>
     <div class="space-y-3">
       {faqItems.map((f) => (

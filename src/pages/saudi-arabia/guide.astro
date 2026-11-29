@@ -26,7 +26,7 @@ const breadcrumbs = [{ name: "Home", url: "https://arabiaexpat.com/" }, { name: 
   <form id="saudiPackage" class="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:grid-cols-1">
     <div>
       <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="spSalary">Monthly basic salary (SAR)</label>
-      <input type="number" id="spSalary" value="15000" min="1000" class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-sm" />
+      <input type="text" inputmode="decimal" data-montant id="spSalary" value="15,000" class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-sm" />
     </div>
     <div>
       <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="spHousing">Housing benefit</label>
@@ -109,6 +109,6 @@ const breadcrumbs = [{ name: "Home", url: "https://arabiaexpat.com/" }, { name: 
 <SourcesBlock sources={[{ name: "Saudi MHRSD", url: "https://hrsd.gov.sa/" }, { name: "Vision 2030", url: "https://www.vision2030.gov.sa/" }]} />
 <RelatedLinks links={[{ label: "Saudi Visa Guide", href: "/saudi-arabia/visa-guide/" }, { label: "Saudi Cost of Living", href: "/saudi-arabia/cost-of-living/" }, { label: "Riyadh City Guide", href: "/saudi-arabia/riyadh/" }, { label: "Jeddah City Guide", href: "/saudi-arabia/jeddah/" }, { label: "Driving Licence Guide", href: "/guides/driving-licence/" }, { label: "Utilities Setup Guide", href: "/guides/utilities-setup/" }, { label: "Schools & Education", href: "/guides/schools-education/" }, { label: "Gratuity and End of Service Explained", href: "/guides/gratuity-end-of-service-explained/" }, { label: "UAE vs Saudi Arabia", href: "/compare/uae-vs-saudi-arabia/" }]} />
 <script is:inline>
-function _calcGuide(){var s=parseInt(document.getElementById('spSalary').value)||0,h=parseInt(document.getElementById('spHousing').value),k=parseInt(document.getElementById('spKids').value),flights=6000,insurance=5000,annual=s*12+h*12+k+flights+insurance;document.getElementById('spResult').innerHTML='<strong>Total annual package value: SAR '+annual.toLocaleString()+' (~EUR '+(annual*0.24|0).toLocaleString()+')</strong><br><span class=\'text-xs text-gray-500\'>Salary: SAR '+(s*12).toLocaleString()+' + Housing: SAR '+(h*12).toLocaleString()+' + Education: SAR '+k.toLocaleString()+' + Flights: SAR 6,000 + Insurance: SAR 5,000. All tax-free.</span>';}
+function _calcGuide(){var s=parseInt(document.getElementById('spSalary').value)||0,h=parseInt(document.getElementById('spHousing').value),k=parseInt(document.getElementById('spKids').value),flights=6000,insurance=5000,annual=s*12+h*12+k+flights+insurance;document.getElementById('spResult').innerHTML='<strong>Total annual package value: SAR '+annual.toLocaleString("en-US")+' (~EUR '+(annual*0.24|0).toLocaleString("en-US")+')</strong><br><span class=\'text-xs text-gray-500\'>Salary: SAR '+(s*12).toLocaleString("en-US")+' + Housing: SAR '+(h*12).toLocaleString("en-US")+' + Education: SAR '+k.toLocaleString("en-US")+' + Flights: SAR 6,000 + Insurance: SAR 5,000. All tax-free.</span>';}
 </script>
 </GuideLayout>

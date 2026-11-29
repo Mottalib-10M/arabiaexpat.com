@@ -110,9 +110,9 @@ const breadcrumbs = [
     const extras=Math.round(tuition*0.2);
     const total=tuition+extras;
     const vat=c==='saudi'?Math.round(total*0.15):0;
-    document.getElementById('sch-tuition').textContent=curr+' '+tuition.toLocaleString()+'/yr';
-    document.getElementById('sch-total').textContent=curr+' '+(total+vat).toLocaleString()+'/yr (~€'+Math.round((total+vat)*0.25).toLocaleString()+')';
-    document.getElementById('sch-note').textContent='Extras include uniforms, books, transport, lunches, and activities (~20% of tuition).'+(vat>0?' Includes 15% Saudi VAT of '+curr+' '+vat.toLocaleString()+'.':'');
+    document.getElementById('sch-tuition').textContent=curr+' '+tuition.toLocaleString("en-US")+'/yr';
+    document.getElementById('sch-total').textContent=curr+' '+(total+vat).toLocaleString("en-US")+'/yr (~€'+Math.round((total+vat)*0.25).toLocaleString("en-US")+')';
+    document.getElementById('sch-note').textContent='Extras include uniforms, books, transport, lunches, and activities (~20% of tuition).'+(vat>0?' Includes 15% Saudi VAT of '+curr+' '+vat.toLocaleString("en-US")+'.':'');
     document.getElementById('sch-result').classList.remove('hidden');
   }
   </script>

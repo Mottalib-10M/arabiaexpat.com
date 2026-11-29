@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { calculateGratuity, type Country, type TerminationType, type GratuityResult } from "../../lib/gratuity-engine";
-import { formatCurrencyDetailed, formatDetailedWithEUR, formatEURPart } from "../../lib/format";
+import { formatCurrencyDetailed, formatDetailedWithEUR, formatEURPart, parseAmount, formatAmountInput } from "../../lib/format";
 import { decodeState, updateURL } from "../../lib/url-state";
 import ShareButtons from "./ShareButtons";
 
@@ -27,7 +27,7 @@ export default function GratuityCalculator({ country, currency, countryName }: P
   }, []);
 
   const result: GratuityResult | null = useMemo(() => {
-    const salary = parseFloat(basicSalary);
+    const salary = parseAmount(basicSalary);
     const years = parseFloat(yearsOfService);
     if (!salary || salary <= 0 || !years || years <= 0) return null;
     return calculateGratuity({
@@ -51,7 +51,7 @@ export default function GratuityCalculator({ country, currency, countryName }: P
   }, [basicSalary, yearsOfService, terminationType, country]);
 
   const shareText = result
-    ? `My end-of-service gratuity in ${countryName}: ${formatDetailedWithEUR(result.totalGratuity, currency)} for ${yearsOfService} years at ${formatDetailedWithEUR(parseFloat(basicSalary), currency)}/month. Calculate yours:`
+    ? `My end-of-service gratuity in ${countryName}: ${formatDetailedWithEUR(result.totalGratuity, currency)} for ${yearsOfService} years at ${formatDetailedWithEUR(parseAmount(basicSalary), currency)}/month. Calculate yours:`
     : "";
 
   const maxBar = result ? Math.max(result.grossGratuity, 1) : 1;
@@ -72,7 +72,7 @@ export default function GratuityCalculator({ country, currency, countryName }: P
               type="text" inputMode="decimal"
               value={basicSalary}
               onChange={(e) => setBasicSalary(e.target.value)}
-              onBlur={(e) => { const v = parseFloat(e.target.value); if (!isNaN(v)) setBasicSalary(String(v)); }}
+              onBlur={(e) => { const v = parseAmount(e.target.value); if (!isNaN(v)) setBasicSalary(formatAmountInput(v)); }}
               placeholder="e.g. 15000"
               className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 tabular-nums"
               min="0"

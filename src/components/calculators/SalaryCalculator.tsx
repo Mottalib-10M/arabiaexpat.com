@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { calculateSalary, type SalaryCountry, type SalaryResult } from "../../lib/salary-engine";
-import { formatCurrencyDetailed, formatDetailedWithEUR, formatEURPart } from "../../lib/format";
+import { formatCurrencyDetailed, formatDetailedWithEUR, formatEURPart, parseAmount, formatAmountInput } from "../../lib/format";
 import { decodeState, updateURL } from "../../lib/url-state";
 import ShareButtons from "./ShareButtons";
 
@@ -29,15 +29,15 @@ export default function SalaryCalculator({ country, currency, countryName }: Pro
   }, []);
 
   const result: SalaryResult | null = useMemo(() => {
-    const salary = parseFloat(monthlySalary);
+    const salary = parseAmount(monthlySalary);
     if (!salary || salary <= 0) return null;
     return calculateSalary({
       country,
       monthlySalary: salary,
       includeHousing,
-      housingAllowance: parseFloat(housingAllowance) || 0,
+      housingAllowance: parseAmount(housingAllowance) || 0,
       includeTransport,
-      transportAllowance: parseFloat(transportAllowance) || 0,
+      transportAllowance: parseAmount(transportAllowance) || 0,
       isNational,
     });
   }, [monthlySalary, housingAllowance, transportAllowance, includeHousing, includeTransport, isNational, country]);
@@ -75,7 +75,7 @@ export default function SalaryCalculator({ country, currency, countryName }: Pro
               type="text" inputMode="decimal"
               value={monthlySalary}
               onChange={(e) => setMonthlySalary(e.target.value)}
-              onBlur={(e) => { const v = parseFloat(e.target.value); if (!isNaN(v)) setMonthlySalary(String(v)); }}
+              onBlur={(e) => { const v = parseAmount(e.target.value); if (!isNaN(v)) setMonthlySalary(formatAmountInput(v)); }}
               placeholder="e.g. 15000"
               className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 tabular-nums"
               min="0"
@@ -98,7 +98,7 @@ export default function SalaryCalculator({ country, currency, countryName }: Pro
                 type="text" inputMode="decimal"
                 value={housingAllowance}
                 onChange={(e) => setHousingAllowance(e.target.value)}
-                onBlur={(e) => { const v = parseFloat(e.target.value); if (!isNaN(v)) setHousingAllowance(String(v)); }}
+                onBlur={(e) => { const v = parseAmount(e.target.value); if (!isNaN(v)) setHousingAllowance(formatAmountInput(v)); }}
                 placeholder="e.g. 5000"
                 disabled={!includeHousing}
                 className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 tabular-nums disabled:opacity-50"
@@ -123,7 +123,7 @@ export default function SalaryCalculator({ country, currency, countryName }: Pro
                 type="text" inputMode="decimal"
                 value={transportAllowance}
                 onChange={(e) => setTransportAllowance(e.target.value)}
-                onBlur={(e) => { const v = parseFloat(e.target.value); if (!isNaN(v)) setTransportAllowance(String(v)); }}
+                onBlur={(e) => { const v = parseAmount(e.target.value); if (!isNaN(v)) setTransportAllowance(formatAmountInput(v)); }}
                 placeholder="e.g. 1500"
                 disabled={!includeTransport}
                 className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 tabular-nums disabled:opacity-50"

@@ -38,7 +38,7 @@ const breadcrumbs = [
     <form id="dohaSavings" class="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:grid-cols-1">
       <div>
         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="dSalary">Monthly salary (QAR)</label>
-        <input type="number" id="dSalary" value="15000" min="1000" class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-sm" />
+        <input type="text" inputmode="decimal" data-montant id="dSalary" value="15,000" class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-sm" />
       </div>
       <div>
         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="dLifestyle">Lifestyle</label>
@@ -115,6 +115,6 @@ const breadcrumbs = [
     { label: "Qatar Cost of Living", href: "/qatar/cost-of-living/" },
   ]} />
 <script is:inline>
-function _calcDoha(){var s=parseInt(document.getElementById('dSalary').value)||0,l=document.getElementById('dLifestyle').value,c=l==='budget'?5500:l==='moderate'?8000:12000,sv=s-c,r=s>0?((sv/s)*100).toFixed(1):0;document.getElementById('dSavingsResult').innerHTML=sv>0?'<strong>Monthly savings: QAR '+sv.toLocaleString()+' (~EUR '+(sv*0.25|0).toLocaleString()+')</strong><br><span class=\'text-xs text-gray-500\'>Savings rate: '+r+'% | Annual savings: QAR '+(sv*12).toLocaleString()+' (~EUR '+(sv*12*0.25|0).toLocaleString()+'). Zero tax deducted.</span>':'<span class=\'text-red-600\'>Expenses exceed salary. Consider a budget lifestyle or higher-paying role.</span>';}
+function _calcDoha(){var s=parseInt(document.getElementById('dSalary').value)||0,l=document.getElementById('dLifestyle').value,c=l==='budget'?5500:l==='moderate'?8000:12000,sv=s-c,r=s>0?((sv/s)*100).toFixed(1):0;document.getElementById('dSavingsResult').innerHTML=sv>0?'<strong>Monthly savings: QAR '+sv.toLocaleString("en-US")+' (~EUR '+(sv*0.25|0).toLocaleString("en-US")+')</strong><br><span class=\'text-xs text-gray-500\'>Savings rate: '+r+'% | Annual savings: QAR '+(sv*12).toLocaleString("en-US")+' (~EUR '+(sv*12*0.25|0).toLocaleString("en-US")+'). Zero tax deducted.</span>':'<span class=\'text-red-600\'>Expenses exceed salary. Consider a budget lifestyle or higher-paying role.</span>';}
 </script>
 </GuideLayout>

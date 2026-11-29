@@ -37,7 +37,7 @@ const breadcrumbs = [
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3 lg:grid-cols-1">
       <div>
         <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="tax-salary">Annual Salary (EUR)</label>
-        <input type="number" id="tax-salary" value="60000" min="10000" step="5000" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
+        <input type="text" inputmode="decimal" data-montant id="tax-salary" value="60,000" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
       </div>
       <div>
         <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="tax-country">Home Country</label>
@@ -91,10 +91,10 @@ function calcTax(){
   const gulfNet=Math.round(sal);
   const vatCost=Math.round(sal*0.4*vat);
   const gain=gulfNet-homeNet-vatCost;
-  document.getElementById('tax-home').textContent='€'+homeNet.toLocaleString();
-  document.getElementById('tax-gulf-net').textContent='€'+gulfNet.toLocaleString();
-  document.getElementById('tax-gain').textContent='€'+gain.toLocaleString()+'/yr';
-  document.getElementById('tax-note').textContent='Gulf net = full salary (no income tax). Estimated VAT impact on ~40% of spending: €'+vatCost.toLocaleString()+'/yr. Net annual advantage: €'+gain.toLocaleString()+'. Does not include employer benefits (housing, flights, insurance).';
+  document.getElementById('tax-home').textContent='€'+homeNet.toLocaleString("en-US");
+  document.getElementById('tax-gulf-net').textContent='€'+gulfNet.toLocaleString("en-US");
+  document.getElementById('tax-gain').textContent='€'+gain.toLocaleString("en-US")+'/yr';
+  document.getElementById('tax-note').textContent='Gulf net = full salary (no income tax). Estimated VAT impact on ~40% of spending: €'+vatCost.toLocaleString("en-US")+'/yr. Net annual advantage: €'+gain.toLocaleString("en-US")+'. Does not include employer benefits (housing, flights, insurance).';
   document.getElementById('tax-result').classList.remove('hidden');
 }
 </script>

@@ -83,7 +83,7 @@ const breadcrumbs = [
     const copay={basic:150,enhanced:75,premium:25};
     const annual=visits*copay[tier]+200;
     const curr=document.getElementById('hc-country').value==='saudi'?'SAR':document.getElementById('hc-country').value==='qatar'?'QAR':'AED';
-    document.getElementById('hc-result').textContent='Estimated annual out-of-pocket: '+curr+' '+annual.toLocaleString()+' (~€'+Math.round(annual*0.25).toLocaleString()+') based on '+visits+' visits at '+curr+' '+copay[tier]+' copay + pharmacy. Employer covers insurance premium.';
+    document.getElementById('hc-result').textContent='Estimated annual out-of-pocket: '+curr+' '+annual.toLocaleString("en-US")+' (~€'+Math.round(annual*0.25).toLocaleString("en-US")+') based on '+visits+' visits at '+curr+' '+copay[tier]+' copay + pharmacy. Employer covers insurance premium.';
     document.getElementById('hc-result').classList.remove('hidden');
   }
   </script>

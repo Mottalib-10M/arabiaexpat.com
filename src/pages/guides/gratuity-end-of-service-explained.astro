@@ -37,11 +37,11 @@ const breadcrumbs = [
     <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-3 lg:grid-cols-1">
       <div>
         <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="mg-basic">Monthly Basic Salary</label>
-        <input type="number" id="mg-basic" value="15000" min="1000" step="500" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
+        <input type="text" inputmode="decimal" data-montant id="mg-basic" value="15,000" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
       </div>
       <div>
         <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="mg-allow">Housing and other fixed monthly allowances (used for Saudi Arabia)</label>
-        <input type="number" id="mg-allow" value="0" min="0" step="500" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
+        <input type="text" inputmode="decimal" data-montant id="mg-allow" value="0" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
       </div>
       <div>
         <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="mg-years">Years of Service</label>
@@ -87,9 +87,9 @@ function calcMultiGrat(){
   if(years<=5){saudi=sDaily*15*years;}else{saudi=sDaily*15*5+sDaily*30*(years-5);}
   // Qatar: 3 weeks (21d) per year, no tier
   let qatar=daily*21*years;
-  document.getElementById('mg-uae').textContent='AED '+Math.round(uae).toLocaleString();
-  document.getElementById('mg-saudi').textContent='SAR '+Math.round(saudi).toLocaleString();
-  document.getElementById('mg-qatar').textContent='QAR '+Math.round(qatar).toLocaleString();
+  document.getElementById('mg-uae').textContent='AED '+Math.round(uae).toLocaleString("en-US");
+  document.getElementById('mg-saudi').textContent='SAR '+Math.round(saudi).toLocaleString("en-US");
+  document.getElementById('mg-qatar').textContent='QAR '+Math.round(qatar).toLocaleString("en-US");
   document.getElementById('mg-note').textContent='UAE and Qatar use basic salary only; Saudi Arabia uses the actual wage (basic plus housing and other fixed allowances). UAE capped at 2 years basic, nothing before 1 year of service. Assumes full entitlement (no resignation reduction for Saudi). At current exchange rates AED/SAR/QAR are roughly equivalent in EUR terms.';
   document.getElementById('mg-result').classList.remove('hidden');
 }

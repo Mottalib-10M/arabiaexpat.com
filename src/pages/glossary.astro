@@ -158,9 +158,9 @@ const faqSchemaBlock = { "@context": "https://schema.org", "@type": "FAQPage", m
     <li><a href="/guides/">All Guides</a></li>
     <li><a href="/methodology/">Our Methodology</a></li>
   </ul>
-  <OfficialSources />
+  <OfficialSources class="py-10" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchemaBlock)} />
-  <section class="mx-auto max-w-5xl px-4 py-10">
+  <section class="py-10">
     <h2 class="mb-4 text-2xl font-bold">Frequently asked questions</h2>
     <div class="space-y-3">
       {faqItems.map((f) => (

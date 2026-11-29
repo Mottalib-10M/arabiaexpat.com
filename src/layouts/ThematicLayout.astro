@@ -44,7 +44,7 @@ const prose = "prose prose-lg dark:prose-invert prose-teal max-w-none prose-head
 ---
 
 <Layout title={title} description={description} canonical={canonical} schemas={schemas}>
-  <Bandeau breadcrumbs={breadcrumbs} titre={titre} largeur="max-w-3xl">
+  <Bandeau breadcrumbs={breadcrumbs} titre={titre}>
     <p class="mt-2 flex flex-wrap items-center gap-x-3 text-sm">
       <span>By <strong>{SITE.author.name}</strong>, {SITE.author.credentials}</span>
       <span aria-hidden="true" class="hidden sm:inline">&middot;</span>
@@ -52,7 +52,7 @@ const prose = "prose prose-lg dark:prose-invert prose-teal max-w-none prose-head
     </p>
     <div data-date-ici></div>
   </Bandeau>
-  <article class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+  <article class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-8">
     <!-- Simulator slot (rendered just under the title) -->
     <div data-simu class="mb-6"><slot name="simulator" /></div>
 

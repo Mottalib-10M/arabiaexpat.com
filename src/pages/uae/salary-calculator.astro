@@ -38,7 +38,7 @@ const breadcrumbs = [
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3 lg:grid-cols-1">
       <div>
         <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="sal-basic">Monthly Basic Salary (AED)</label>
-        <input type="number" id="sal-basic" value="15000" min="1000" step="500" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
+        <input type="text" inputmode="decimal" data-montant id="sal-basic" value="15,000" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
       </div>
       <div>
         <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="sal-housing">Housing Allowance %</label>
@@ -52,7 +52,7 @@ const breadcrumbs = [
       </div>
       <div>
         <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="sal-transport">Transport Allowance (AED/mo)</label>
-        <input type="number" id="sal-transport" value="1500" min="0" step="250" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
+        <input type="text" inputmode="decimal" data-montant id="sal-transport" value="1,500" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
       </div>
     </div>
     <button type="button" onclick="calcSalary()" class="text-sm font-semibold bg-teal-600 text-white rounded px-4 py-1.5 hover:bg-teal-700 transition-colors">Calculate Package</button>
@@ -89,10 +89,10 @@ function calcSalary(){
   const monthly=basic+housing+transport;
   const annual=monthly*12;
   const gratuity=Math.round(basic*21/30);
-  document.getElementById('sal-monthly').textContent='AED '+monthly.toLocaleString();
-  document.getElementById('sal-annual').textContent='AED '+annual.toLocaleString();
-  document.getElementById('sal-eur').textContent='~€'+Math.round(annual*0.25).toLocaleString()+'/yr';
-  document.getElementById('sal-gratuity').textContent='AED '+gratuity.toLocaleString()+'/yr';
+  document.getElementById('sal-monthly').textContent='AED '+monthly.toLocaleString("en-US");
+  document.getElementById('sal-annual').textContent='AED '+annual.toLocaleString("en-US");
+  document.getElementById('sal-eur').textContent='~€'+Math.round(annual*0.25).toLocaleString("en-US")+'/yr';
+  document.getElementById('sal-gratuity').textContent='AED '+gratuity.toLocaleString("en-US")+'/yr';
   document.getElementById('sal-note').textContent='Gratuity based on 21 days basic salary per year (first 5 years). Total package is 100% tax-free. Actual gratuity accrual requires minimum 1 year of service.';
   document.getElementById('sal-result').classList.remove('hidden');
 }

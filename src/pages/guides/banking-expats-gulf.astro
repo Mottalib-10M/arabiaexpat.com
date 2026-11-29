@@ -37,7 +37,7 @@ const breadcrumbs = [
       <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-3 lg:grid-cols-1">
         <div>
           <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="rem-amount">Amount (AED)</label>
-          <input type="number" id="rem-amount" value="5000" min="100" step="500" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
+          <input type="text" inputmode="decimal" data-montant id="rem-amount" value="5,000" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
         </div>
         <div>
           <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="rem-dest">Destination</label>
@@ -87,7 +87,7 @@ const breadcrumbs = [
     const speed={exchange:'1-2 days',bank:'2-4 days',digital:'Minutes to 1 day'};
     const f=fees[method];
     const totalFee=f.base+Math.round(amt*f.pctSpread);
-    document.getElementById('rem-cost').textContent='Estimated cost: AED '+totalFee+' (~€'+Math.round(totalFee*0.25)+') for AED '+amt.toLocaleString()+' transfer';
+    document.getElementById('rem-cost').textContent='Estimated cost: AED '+totalFee+' (~€'+Math.round(totalFee*0.25)+') for AED '+amt.toLocaleString("en-US")+' transfer';
     document.getElementById('rem-note').textContent='Typical delivery: '+speed[method]+'. Actual rates vary by provider and corridor.';
     document.getElementById('rem-result').classList.remove('hidden');
   }

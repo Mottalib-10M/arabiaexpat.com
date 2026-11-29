@@ -45,3 +45,12 @@ export function deslugify(slug: string): string {
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 }
+
+// Champ de montant (§4.1) : lu sans les virgules de l'anglais, affiché « 15,000 » une fois quitté.
+export function parseAmount(s: string): number {
+  return parseFloat(String(s).replace(/,/g, ""));
+}
+
+export function formatAmountInput(v: number): string {
+  return Math.round(v).toLocaleString("en-US");
+}

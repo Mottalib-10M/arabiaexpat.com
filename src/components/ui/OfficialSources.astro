@@ -3,7 +3,7 @@
  * Bloc « Official sources » (RECETTE §7 : au moins trois liens publics sur une page pilier).
  */
 interface Lien { url: string; label: string }
-interface Props { links?: Lien[] }
+interface Props { links?: Lien[]; class?: string }
 
 const DEFAULT: Lien[] = [
   { url: 'https://www.mohre.gov.ae/en/home.aspx', label: 'UAE Ministry of Human Resources and Emiratisation' },
@@ -11,10 +11,11 @@ const DEFAULT: Lien[] = [
   { url: 'https://www.hrsd.gov.sa/en', label: 'Saudi Ministry of Human Resources and Social Development' },
   { url: 'https://www.mol.gov.qa/en/', label: 'Qatar Ministry of Labour' },
 ];
-const { links = DEFAULT } = Astro.props;
+// Dans l'article d'un GuideLayout (déjà sur la grille de l'en-tête) : class="py-10", sans second conteneur.
+const { links = DEFAULT, class: cls = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10' } = Astro.props;
 ---
 
-<section class="mx-auto max-w-3xl px-4 py-10">
+<section class={cls}>
   <h2 class="mb-3 text-xl font-semibold">Official sources</h2>
   <p class="mb-3 text-sm text-gray-600 dark:text-gray-400">
     The rules, salaries and thresholds quoted on this page come from the following government

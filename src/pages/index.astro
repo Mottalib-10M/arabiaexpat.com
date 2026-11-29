@@ -55,7 +55,7 @@ const countryExpats = { uae: "8.9M", qatar: "2.4M", saudi: "10.4M" };
   <!-- Quick Relocation Cost Estimator -->
   <div data-simu data-auto class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-      <div class="max-w-4xl lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-8">
+      <div class="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-8">
       <div>
         <h2 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-3">Quick Relocation Cost Estimator</h2>
         <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Get a rough monthly budget estimate for your Gulf move in seconds.</p>
@@ -113,7 +113,7 @@ const countryExpats = { uae: "8.9M", qatar: "2.4M", saudi: "10.4M" };
     const eur={'uae-dubai':0.25,'uae-abudhabi':0.25,'qatar':0.25,'saudi':0.24};
     const val=Math.round(base[c][f]*mult[l]);
     const eurVal=Math.round(val*eur[c]);
-    document.getElementById('relocation-amount').textContent=curr[c]+' '+val.toLocaleString()+'/month (~€'+eurVal.toLocaleString()+')';
+    document.getElementById('relocation-amount').textContent=curr[c]+' '+val.toLocaleString("en-US")+'/month (~€'+eurVal.toLocaleString("en-US")+')';
     document.getElementById('relocation-detail').textContent='Includes rent, groceries, transport, utilities'+(f==='family'?' and school fees':'');
     document.getElementById('relocation-result').classList.remove('hidden');
   }
@@ -332,7 +332,7 @@ const countryExpats = { uae: "8.9M", qatar: "2.4M", saudi: "10.4M" };
 
   <!-- FAQ -->
   <div class="border-t border-gray-200 dark:border-gray-800">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
       <FAQAccordion faqs={faqs} />
     </div>
   </div>

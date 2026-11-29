@@ -45,14 +45,39 @@ const { title, description, canonical, ogImage, ogType, noindex, schemas = [] } 
        2. Téléphone : tant que le résultat est sous l'écran, une barre collante en bas reprend le chiffre
           clé (copié côté client, aucun texte en double dans le HTML) ; un toucher y descend. */
     (function () {
+      /* Champs de montant (§4.1) : « 20,000 » affiché une fois quitté, texte brut pendant la frappe ;
+         .value rend le nombre sans virgules, les calculs de chaque page le lisent tel quel. */
+      var D = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+      function montants() {
+        document.querySelectorAll('input[data-montant]').forEach(function (el) {
+          var brut = function () { return D.get.call(el).replace(/,/g, ''); };
+          var joli = function () { var n = parseFloat(brut()); if (!isNaN(n)) D.set.call(el, Math.round(n).toLocaleString('en-US')); };
+          Object.defineProperty(el, 'value', { configurable: true, get: brut, set: function (v) { D.set.call(el, String(v)); if (document.activeElement !== el) joli(); } });
+          // Plafond (data-max, 10 000 000 par défaut) : message pendant la frappe, valeur ramenée au plafond en sortant.
+          var max = Number(el.getAttribute('data-max')) || 10000000;
+          var msg = document.createElement('p');
+          msg.setAttribute('role', 'status');
+          msg.className = 'mt-1 empty:hidden text-xs text-red-700 dark:text-red-400';
+          el.parentElement.appendChild(msg);
+          var borne = function () { var trop = parseFloat(brut()) > max; msg.textContent = trop ? 'Maximum: ' + max.toLocaleString('en-US') : ''; return trop; };
+          var neuf = false;
+          el.addEventListener('focus', function () { D.set.call(el, brut()); el.select(); neuf = true; });
+          // Le clic qui donne le focus ne défait pas la sélection : taper remplace la valeur.
+          el.addEventListener('mouseup', function (e) { if (neuf) e.preventDefault(); neuf = false; });
+          el.addEventListener('input', function () { neuf = false; borne(); });
+          el.addEventListener('blur', function () { if (borne()) D.set.call(el, String(max)); joli(); });
+          joli();
+        });
+      }
       function demarrer() {
+        montants();
         document.querySelectorAll('[data-simu][data-auto]').forEach(function (b) {
           var btn = b.querySelector('button[onclick]');
           if (!btn) return;
           var run = function () { try { btn.click(); } catch (e) {} };
           if (b.getAttribute('data-auto') !== 'change') run();
           b.addEventListener('change', function (e) { if (e.target !== btn) run(); });
-          b.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('input[type=number]')) run(); });
+          b.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('input[type=number], input[data-montant]')) run(); });
         });
         var r = document.querySelector('main [data-resultat]');
         if (!r || !('IntersectionObserver' in window)) return;

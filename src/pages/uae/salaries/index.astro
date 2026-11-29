@@ -91,8 +91,8 @@ function lookupSal(){
   const ind=document.getElementById('sal-industry').value;
   const lev=document.getElementById('sal-level').value;
   const r=data[ind][lev];
-  document.getElementById('sal-range').textContent='AED '+r[0].toLocaleString()+' - '+r[1].toLocaleString();
-  document.getElementById('sal-eur-range').textContent='~€'+Math.round(r[0]*0.25).toLocaleString()+' - €'+Math.round(r[1]*0.25).toLocaleString()+' per month (tax-free)';
+  document.getElementById('sal-range').textContent='AED '+r[0].toLocaleString("en-US")+' - '+r[1].toLocaleString("en-US");
+  document.getElementById('sal-eur-range').textContent='~€'+Math.round(r[0]*0.25).toLocaleString("en-US")+' - €'+Math.round(r[1]*0.25).toLocaleString("en-US")+' per month (tax-free)';
   document.getElementById('sal-housing-note').textContent='Typically includes basic salary + housing allowance (25-35%) + transport. Excludes annual bonus and gratuity.';
   document.getElementById('sal-lookup-result').classList.remove('hidden');
 }

@@ -38,7 +38,7 @@ const breadcrumbs = [
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3 lg:grid-cols-1">
       <div>
         <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="grat-basic">Monthly Basic Salary (AED)</label>
-        <input type="number" id="grat-basic" value="12000" min="1000" step="500" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
+        <input type="text" inputmode="decimal" data-montant id="grat-basic" value="12,000" class="w-full text-sm border border-gray-300 dark:border-gray-700 rounded px-3 py-1.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-white" />
       </div>
       <div>
         <label class="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1" for="grat-years">Years of Service</label>
@@ -77,19 +77,19 @@ function calcGratuity(){
   let breakdown='';
   if(years<=5){
     total=daily*21*years;
-    breakdown='Calculation: '+years+' years x 21 days x AED '+(daily).toFixed(2)+'/day = AED '+Math.round(total).toLocaleString();
+    breakdown='Calculation: '+years+' years x 21 days x AED '+(daily).toFixed(2)+'/day = AED '+Math.round(total).toLocaleString("en-US");
   }else{
     const first5=daily*21*5;
     const remaining=daily*30*(years-5);
     total=first5+remaining;
     const cap=basic*24;
-    if(total>cap){total=cap;breakdown='Calculation capped at 2 years of basic salary (AED '+cap.toLocaleString()+')';}
-    else{breakdown='First 5 years: AED '+Math.round(first5).toLocaleString()+' + Remaining '+(years-5)+' years: AED '+Math.round(remaining).toLocaleString();}
+    if(total>cap){total=cap;breakdown='Calculation capped at 2 years of basic salary (AED '+cap.toLocaleString("en-US")+')';}
+    else{breakdown='First 5 years: AED '+Math.round(first5).toLocaleString("en-US")+' + Remaining '+(years-5)+' years: AED '+Math.round(remaining).toLocaleString("en-US");}
   }
   total=Math.round(total);
-  document.getElementById('grat-total').textContent='AED '+total.toLocaleString();
-  document.getElementById('grat-eur').textContent='~€'+Math.round(total*0.25).toLocaleString();
-  document.getElementById('grat-peryear').textContent='~AED '+Math.round(total/years).toLocaleString()+'/yr';
+  document.getElementById('grat-total').textContent='AED '+total.toLocaleString("en-US");
+  document.getElementById('grat-eur').textContent='~€'+Math.round(total*0.25).toLocaleString("en-US");
+  document.getElementById('grat-peryear').textContent='~AED '+Math.round(total/years).toLocaleString("en-US")+'/yr';
   document.getElementById('grat-breakdown').textContent=breakdown;
   document.getElementById('grat-result').classList.remove('hidden');
 }
