@@ -207,4 +207,8 @@ a.skip-to-content { background:#00732F !important; color:#fff !important; }
 .dark main a[class*="text-teal"], .dark main a[class*="text-amber"], .dark main .prose a, .dark main p a, .dark main h2, .dark main table thead th { color:#5FD38D !important; }
 .dark main > div[data-simu] > div > div > * { background:#0F1A14; }
 .dark main > div[data-simu] :is(h2,h3,[class*="text-2xl"],[class*="text-3xl"]) { color:#5FD38D !important; }
+/* Bouton plein dans la prose : le lien vert de la prose ne doit pas passer sur le fond rouge (contraste 1.0, glossaire). */
+main .prose a[class*="bg-teal"], main .prose a[class*="bg-amber"] { color:#FFFFFF !important; text-decoration:none; }
+/* En-tête de tableau peint (bg-teal) : texte blanc, le vert de la charte y était illisible. */
+main table thead tr[class*="bg-teal"] th, .dark main table thead tr[class*="bg-teal"] th { color:#FFFFFF !important; }
 /* === fin de la charte du pays === */

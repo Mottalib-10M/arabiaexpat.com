@@ -107,7 +107,7 @@ export default function CostOfLivingSimulator({ defaultCity, defaultOrigin }: Pr
           Cost of Living Simulator
         </h2>
 
-        <div data-champs className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
+        <div data-champs className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
           <div>
             <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">City</label>
             <select value={citySlug} onChange={(e) => setCitySlug(e.target.value)} className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
@@ -150,7 +150,7 @@ export default function CostOfLivingSimulator({ defaultCity, defaultOrigin }: Pr
             </select>
           </div>
 
-          <div className="col-span-2 sm:col-span-1 lg:col-span-2">
+          <div>
             <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Compare with</label>
             <select value={originSlug} onChange={(e) => setOriginSlug(e.target.value)} className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
               <option value="">-- Select origin city --</option>

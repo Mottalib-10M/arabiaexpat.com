@@ -1,0 +1,31 @@
+---
+// Bandeau unique des pages intérieures (MASTERFACTORY 2026-11-28) : un seul conteneur peint,
+// premier enfant de <main> (la charte le peint comme l'accueil), avec fil d'Ariane en clair et H1.
+interface Props {
+  breadcrumbs: { name: string; url: string }[];
+  titre: string;
+  largeur?: string;
+}
+const { breadcrumbs, titre, largeur = "max-w-5xl" } = Astro.props;
+---
+
+<div data-bandeau>
+  <div class={`mx-auto ${largeur} px-4 sm:px-6 lg:px-8 pt-5 pb-7`}>
+    <nav aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-1.5 text-sm text-white/90">
+        {breadcrumbs.map((crumb, i) => (
+          <li class="flex items-center gap-1.5">
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {i === breadcrumbs.length - 1 ? (
+              <span class="text-white font-medium">{crumb.name}</span>
+            ) : (
+              <a href={crumb.url} class="text-white/90 underline decoration-white/40 underline-offset-2 hover:text-white">{crumb.name}</a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    {titre && <div class="mt-3 font-serif font-bold leading-tight text-[clamp(1.75rem,6.5vw,2.5rem)] sm:text-[2.25rem] [hyphens:auto] [overflow-wrap:break-word]" set:html={titre} />}
+    <slot />
+  </div>
+</div>

@@ -38,3 +38,11 @@ export function apresTitre(html: string, bloc: string): string {
   if (h < 0) return bloc + html;
   return html.slice(0, h + 5) + bloc + html.slice(h + 5);
 }
+
+/** Sort le premier H1 du HTML (bandeau unique, MASTERFACTORY 2026-11-28) : [titre, reste]. */
+export function sortirTitre(html: string): [string, string] {
+  const i = html.search(/<h1[\s>]/);
+  const f = html.indexOf("</h1>", i);
+  if (i < 0 || f < 0) return ["", html];
+  return [html.slice(i, f + 5), html.slice(0, i) + html.slice(f + 5)];
+}

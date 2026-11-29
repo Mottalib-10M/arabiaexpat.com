@@ -3,7 +3,8 @@ import Layout from "./Layout.astro";
 import { RESUMES } from "../data/resumes";
 import AuthorByline from "../components/ui/AuthorByline.astro";
 import { SITE } from "../data/site-config";
-import { apresSimulateur } from "../lib/premier-ecran";
+import { apresSimulateur, sortirTitre } from "../lib/premier-ecran";
+import Bandeau from "../components/layout/Bandeau.astro";
 
 interface Props {
   /** Paragraphe citable (RECETTE §21), rendu dans le corps. */
@@ -27,29 +28,12 @@ const corps = await Astro.slots.render("default");
 const resumeHtml = resumeAffiche
   ? `<p class="mb-8 leading-relaxed text-gray-700 dark:text-gray-300">${resumeAffiche.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;")}</p>`
   : "";
-const corpsFinal = apresSimulateur(corps, resumeHtml);
+const [titre, corpsFinal] = sortirTitre(apresSimulateur(corps, resumeHtml));
 ---
 
 <Layout title={title} description={description} canonical={canonical} schemas={schemas}>
-  <article class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-5 pb-8">
-    <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-gray-500 dark:text-gray-400">
-    <nav aria-label="Breadcrumb">
-      <ol class="flex flex-wrap items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
-        {breadcrumbs.map((crumb, i) => (
-          <li class="flex items-center gap-1.5">
-            {i > 0 && <span>/</span>}
-            {i === breadcrumbs.length - 1 ? (
-              <span class="text-gray-900 dark:text-gray-100 font-medium">{crumb.name}</span>
-            ) : (
-              <a href={crumb.url} class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">{crumb.name}</a>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-    <div data-date-ici></div>
-    </div>
-
+  <Bandeau breadcrumbs={breadcrumbs} titre={titre}><div data-date-ici></div></Bandeau>
+  <article class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-6 pb-8">
     <div class="prose prose-lg dark:prose-invert prose-teal max-w-none prose-headings:scroll-mt-20 prose-headings:font-serif prose-h1:mb-4 prose-a:text-teal-600 dark:prose-a:text-teal-400">
       <Fragment set:html={corpsFinal} />
     </div>

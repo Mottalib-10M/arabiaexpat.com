@@ -81,7 +81,7 @@ const faqSchemaBlock = { "@context": "https://schema.org", "@type": "FAQPage", m
 
   <p>The broader trend across all three countries is clear: the Gulf is moving from a purely transient workforce model toward one that accommodates, and actively encourages, long-term settlement by skilled professionals and investors. Golden Visas, Premium Residencies, permanent residency pathways, and independent work permits are reducing the traditional dependency on employer sponsorship that characterized Gulf immigration for decades. For expatriates, this shift means more options, greater mobility, and stronger legal protections than at any previous point in the region's history. The articles below document these changes as they unfold.</p>
 
-  <div class="not-prose grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 my-8">
+  <div class={`not-prose grid grid-cols-1 ${articles.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : ""} gap-5 my-8`}>
     {articles.map((article) => (
       <a
         href={article.href}
