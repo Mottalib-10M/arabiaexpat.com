@@ -14,7 +14,7 @@ export const uaeGratuityRules = {
     "Gratuity is calculated on basic salary only, excluding allowances.",
     "Under Federal Decree-Law 33/2021 all contracts are fixed-term; unlimited contracts had to be converted, and resigning no longer reduces gratuity.",
     "Maximum gratuity is capped at 2 years of basic wage.",
-    "Employees terminated for gross misconduct may forfeit gratuity rights.",
+    "Dismissal without notice under Article 44 removes the notice period, not the gratuity: Article 51 grants it to every full-time foreign worker with one year of continuous service; the employer may only deduct amounts owed under the law or a court judgment (Article 51(7)).",
     "Part-time workers receive proportional gratuity based on actual working hours.",
   ],
 } as const;
