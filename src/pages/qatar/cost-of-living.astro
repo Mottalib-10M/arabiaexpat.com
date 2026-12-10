@@ -96,7 +96,7 @@ const breadcrumbs = [{ name: "Home", url: "https://arabiaexpat.com/" }, { name: 
 
 <FAQAccordion faqs={faqs} />
 <SourcesBlock sources={[{ name: "Kahramaa Qatar", url: "https://www.km.qa/" }]} />
-<RelatedLinks links={[{ label: "Qatar Salaries", href: "/qatar/salaries/" }, { label: "Qatar Salary Calculator", href: "/qatar/salary-calculator/" }, { label: "Qatar Guide", href: "/qatar/guide/" }, { label: "Doha City Guide", href: "/qatar/doha/" }, { label: "UAE vs Qatar Cost of Living", href: "/compare/uae-vs-qatar-cost-of-living/" }]} />
+<RelatedLinks links={[{ label: "Qatar Guide", href: "/qatar/guide/" }, { label: "Doha City Guide", href: "/qatar/doha/" }, { label: "UAE vs Qatar Cost of Living", href: "/compare/uae-vs-qatar-cost-of-living/" }]} />
 <script is:inline>
 function _calcCostOfLiving(){var s=parseInt(document.getElementById('vatSpend').value)||0,y=parseInt(document.getElementById('vatYears').value),uae5=s*0.05,ksa15=s*0.15,uaeTotal=uae5*12*y,ksaTotal=ksa15*12*y;document.getElementById('vatResult').innerHTML='<strong>Your Qatar zero-VAT savings:</strong><br><span class=\'text-xs\'>vs UAE (5%): QAR '+uaeTotal.toLocaleString("en-US")+' (~EUR '+(uaeTotal*0.25|0).toLocaleString("en-US")+') over '+y+' yr</span><br><span class=\'text-xs\'>vs Saudi (15%): QAR '+ksaTotal.toLocaleString("en-US")+' (~EUR '+(ksaTotal*0.25|0).toLocaleString("en-US")+') over '+y+' yr</span>';}
 </script>
