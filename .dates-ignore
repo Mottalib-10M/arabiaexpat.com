@@ -1,0 +1,23 @@
+# Commits de pure mise en forme : ils ne changent pas le contenu des pages, donc pas la date
+# « mis à jour » ni le lastmod du sitemap (MASTERFACTORY IV.8.2, audit du 2026-12-10).
+# Lu par src/integrations/trust-kit.mjs. Un hash par ligne, préfixe accepté.
+1913b221d478647bcd8b3505ed785103e47cbdff  # grille de l'en-tête, format des montants, favicon
+517a64d80c3c41538fa88fcc116ab927dc60b712  # bandeau unique, menu, simulateurs
+c6e50a6d1b908447b96f6aec825363226f9e92d1  # identité visuelle
+d1884938826655fdfe76c8c9f0fa6db493cfdc66  # titres des comparatifs (snippets)
+ca17dff994b37ec4521dd4c5819f9a4185c87c65  # types, image d'auteur, largeur du widget
+c990880d54dea45e4cf5560ac0bb625ac6a13dce  # mot-clé dans H1 et H2
+1681d39567663ab8bc2bf42a0dbf99ef9c90405e  # position de la date
+10516e59b723d34292a8f22eb4f5c5e7ead3bee0  # listes déroulantes
+ed3e10239feae108465793d5585dc3a161d768df  # simulateur sur le premier écran
+d8e77a82c62bc858268cebb7cf1a9256cbef8c56  # contrôle URL propre
+d96fc55a4158b350bf1198d1836ffc55b9b1472c  # URL propre à l'ouverture
+9994a8eb4f4c7dace44896041e4839f5cb87e7c1  # titres (snippets)
+60e25a89b0793679ed313450595d7c9ae0a58618  # format des adresses
+4fe2c5804c105197a62a5c4856bba2eb1f32fa81  # typographie
+000809678f30c78eb73a64e0bcf4764434739ea2  # favicon
+f2f4a27125af976d1d5830d08c5a0e5b15260007  # trust-kit
+6f0752a19cfd4805f9ed35b8c71248886b9052f2  # trust-kit
+47ce5ae4eaaf7e2ace39061d88053f8bcbc0bb03  # typographie
+b35d21dce4cfcc04805b1d3003db7d52785a4be6  # typographie et mise en page
+ed2719b55faf8b4181c5a11d2b851639e3e09f17  # liens redirigés, H1 des comparatifs, pied de page (2026-12-10)

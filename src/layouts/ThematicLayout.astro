@@ -28,7 +28,6 @@ const {
   canonical,
   schemas = [],
   breadcrumbs,
-  lastUpdated = "June 2026",
   faqs = [],
   sources = [],
   relatedLinks = [],
@@ -45,11 +44,10 @@ const prose = "prose prose-lg dark:prose-invert prose-teal max-w-none prose-head
 
 <Layout title={title} description={description} canonical={canonical} schemas={schemas}>
   <Bandeau breadcrumbs={breadcrumbs} titre={titre}>
-    <p class="mt-2 flex flex-wrap items-center gap-x-3 text-sm">
+    <!-- Date : une seule, posée par trust-kit (date git de la page), plus de date écrite à la main (IV.8.2) -->
+    <div class="mt-2 flex flex-wrap items-center gap-x-3 text-sm">
       <span>By <strong>{SITE.author.name}</strong>, {SITE.author.credentials}</span>
-      <span aria-hidden="true" class="hidden sm:inline">&middot;</span>
-      <time>Updated {lastUpdated}</time>
-    </p>
+    </div>
     <div data-date-ici></div>
   </Bandeau>
   <article class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-8">
@@ -81,7 +79,7 @@ const prose = "prose prose-lg dark:prose-invert prose-teal max-w-none prose-head
     {relatedLinks.length > 0 && <RelatedLinks links={relatedLinks} />}
 
     <div class="mt-8 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm text-gray-600 dark:text-gray-400">
-      <p>Written by {SITE.author.name}, {SITE.author.credentials} &middot; Last updated {lastUpdated}</p>
+      <p>Written by {SITE.author.name}, {SITE.author.credentials}</p>
     </div>
   </article>
 </Layout>

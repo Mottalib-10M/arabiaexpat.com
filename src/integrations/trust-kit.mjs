@@ -28,6 +28,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const TEXT = {
@@ -104,7 +105,9 @@ function wrapTables(html) {
 
 // Complète les schémas que la page déclare déjà : un Organization sans foundingDate ni
 // publishingPrinciples, un Person de l'auteur sans jobTitle ni knowsAbout (§8.2).
-function enrichJsonLd(html, org, author) {
+// Une seule date par page (IV.8.2) : dateModified des schémas de la page = date de trust-kit ;
+// datePublished jamais avant la mise en ligne du site, jamais après la date de mise à jour.
+function enrichJsonLd(html, org, author, date) {
   return html.replace(/(<script[^>]*application\/ld\+json[^>]*>)([\s\S]*?)(<\/script>)/g, (all, open, body, close) => {
     if (open.includes('data-trust-kit')) return all;
     let data; try { data = JSON.parse(body); } catch { return all; }
@@ -112,6 +115,11 @@ function enrichJsonLd(html, org, author) {
       if (Array.isArray(n)) return n.forEach(walk);
       if (!n || typeof n !== 'object') return;
       const types = [].concat(n['@type'] || []);
+      if (date && n.dateModified) n.dateModified = date;
+      if (date && n.datePublished) {
+        if (org.foundingDate && n.datePublished < org.foundingDate) n.datePublished = org.foundingDate;
+        if (n.datePublished > date) n.datePublished = date;
+      }
       if (types.includes('Organization')) {
         n.foundingDate ??= org.foundingDate;
         n.publishingPrinciples ??= org.publishingPrinciples;
@@ -139,6 +147,9 @@ function deshallow(cwd) {
   git(['fetch', '--unshallow', '--quiet']) || git(['fetch', '--unshallow', '--quiet'], cwd);
 }
 
+// Date de chaque page publiée, lue par le sitemap (lastmod) dans astro.config.mjs.
+export const pageDates = new Map();
+
 export default function trustKit(opts) {
   const localeOf = (path) => {
     const l = (opts.i18n || []).find((x) => path.startsWith(x.prefix)) || opts;
@@ -150,10 +161,24 @@ export default function trustKit(opts) {
   const entries = new Map();          // motif de route → fichier source
   let root = process.cwd();
 
-  const dateOf = (entry) => {
+  // Commits de pure mise en forme (gabarit, titres, typographie) listés dans .dates-ignore : ils ne
+  // changent pas le contenu, donc pas la date affichée (IV.8.2, audit du 2026-12-10).
+  let ignore = null;
+  const ignored = () => ignore ??= new Set((existsSync(`${root}/.dates-ignore`) ? readFileSync(`${root}/.dates-ignore`, 'utf8') : '').split('\n')
+    .map((l) => l.replace(/#.*/, '').trim()).filter(Boolean));
+  const cache = new Map();
+  const dateOf = (entry, path) => {
     const paths = [entry];
-    if (/\[.+\]/.test(entry)) paths.push('src/data', 'src/content');   // route dynamique : ses données aussi
-    return git(['log', '-1', '--format=%cs', '--', ...paths], root) || git(['log', '-1', '--format=%cs'], root);
+    // route dynamique : ses données aussi, au plus près de la page si le site le dit (opts.dataFor)
+    if (/\[.+\]/.test(entry)) paths.push(...(opts.dataFor?.(path) || ['src/data', 'src/content']));
+    const key = paths.join('|');
+    if (!cache.has(key)) {
+      const ign = ignored();
+      const line = git(['log', '--format=%H %cs', '--', ...paths], root).split('\n')
+        .find((l) => l && ![...ign].some((h) => l.startsWith(h)));
+      cache.set(key, line?.split(' ')[1] || git(['log', '-1', '--format=%cs'], root));
+    }
+    return cache.get(key);
   };
 
   return {
@@ -168,13 +193,14 @@ export default function trustKit(opts) {
         for (const [pattern, files] of assets) {
           const entry = entries.get(pattern);
           if (!entry || pattern.startsWith('/embed')) continue;
-          const date = dateOf(entry);
           for (const u of files) {
             const f = fileURLToPath(u);
             if (!f.endsWith('.html')) continue;
             let html = await readFile(f, 'utf8');
             if (/<meta[^>]+robots[^>]+noindex/i.test(html) || html.includes('data-trust-kit')) continue;
             const path = f.split('/dist')[1]?.replace(/index\.html$/, '') || '/';
+            const date = dateOf(entry, path);
+            pageDates.set(path, date);
             const { t, lang, about, method } = localeOf(path);
             const dateTexte = dateLisible(date, lang);
             const top = !pageDeLecture(html) ? "" : `<p data-trust-kit class="trust-top" style="margin:0 0 0.5rem;font-size:0.8125rem;opacity:0.8">`
@@ -199,7 +225,7 @@ export default function trustKit(opts) {
                   publisher: { '@id': `${opts.siteUrl}/#org` } },
               ],
             };
-            html = enrichJsonLd(html, ld['@graph'][0], AUTHOR);
+            html = enrichJsonLd(html, ld['@graph'][0], AUTHOR, date);
             html = html.replace('</head>', `<script type="application/ld+json" data-trust-kit>${JSON.stringify(ld)}</script></head>`);
             // Juste avant le premier <h1> ; si ce <h1> est dans un îlot React (<astro-island>),
             // avant l'îlot : React compare son rendu au HTML servi, on n'y insère jamais rien.

@@ -17,7 +17,7 @@ interface Props {
   lastUpdated?: string;
 }
 
-const { title, description, canonical, schemas = [], breadcrumbs, lastUpdated = "June 2026" , resume} = Astro.props;
+const { title, description, canonical, schemas = [], breadcrumbs, resume} = Astro.props;
 // §21 : le paragraphe se trouve par le chemin quand la page ne le fournit pas.
 const resumeAffiche = resume ?? RESUMES[Astro.url.pathname]
   ?? RESUMES[Astro.url.pathname.replace(/\/$/, '') + '/'];
@@ -38,6 +38,6 @@ const [titre, corpsFinal] = sortirTitre(apresSimulateur(corps, resumeHtml));
       <Fragment set:html={corpsFinal} />
     </div>
 
-    <AuthorByline date={lastUpdated} />
+    <AuthorByline />
   </article>
 </Layout>
