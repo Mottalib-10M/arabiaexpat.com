@@ -1,6 +1,6 @@
 [
-  {"page": "/guides/tax-free-countries-gulf/", "chiffre": "Impôt bahreïnien de 10 % sur les bénéfices des grandes sociétés : vote du Parlement", "source": "nbr.gov.bh et nuwab.bh", "relireLe": "2026-12-31"},
-  {"page": "/", "chiffre": "Section « The Gulf in 2027 » : impôt bahreïnien, TVA, jours fériés 2027", "source": "nbr.gov.bh, tax.gov.ae, zatca.gov.sa, mohre.gov.ae", "relireLe": "2026-12-31"},
+  {"page": "/guides/tax-free-countries-gulf/", "chiffre": "Impôt bahreïnien de 10 % sur les bénéfices des grandes sociétés : vote du Parlement", "source": "nbr.gov.bh et nuwab.bh ; relu le 2026-12-24 : les communiqués du NBR (dernier du 15 décembre 2026) ne mentionnent aucune loi votée", "relireLe": "2027-01-31"},
+  {"page": "/", "chiffre": "Section « The Gulf in 2027 » : impôt bahreïnien, TVA, jours fériés 2027", "source": "nbr.gov.bh, tax.gov.ae, zatca.gov.sa, mohre.gov.ae ; relu le 2026-12-24 : NBR sans annonce, fête nationale des Émirats 2 et 3 décembre (u.ae)", "relireLe": "2027-01-31"},
   {"page": "/uae/transport/", "chiffre": "Etihad Rail : gares ouvertes aux voyageurs (Sharjah annoncée pour le 30 mars 2027)", "source": "corporate.etihadrail.ae, newsroom", "relireLe": "2027-03-31"},
   {"page": "/guides/tax-free-countries-gulf/", "chiffre": "Impôt sur le revenu d'Oman au 1er janvier 2028 : règlement d'application", "source": "taxoman.gov.om", "relireLe": "2027-06-30"}
 ]

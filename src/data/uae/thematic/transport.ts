@@ -40,7 +40,7 @@ Parking in Abu Dhabi is managed by Mawaqif, the municipal parking system. Zones 
     {
       question: "How much does the Dubai Metro cost?",
       answer:
-        "Fares depend on the number of zones crossed. With a Silver nol card: AED 3 (~€0.75) within one zone, AED 5 (~€1.25) for two zones, and AED 7.50 (~€1.88) for a full journey across all zones. Gold Class is roughly double. A monthly unlimited pass costs AED 350 (~€88) for all zones. The Metro operates from 5:00 AM to midnight (Saturday–Wednesday), extending to 1:00 AM on Thursday and Friday.",
+        "Fares depend on the number of zones crossed. With a Silver nol card: AED 3 (~€0.75) within one zone, AED 5 (~€1.25) for two zones, and AED 7.50 (~€1.88) for a full journey across all zones. Gold Class is roughly double. A monthly unlimited pass costs AED 350 (~€88) for all zones. Metro stations open from 5:00 AM to midnight Monday to Thursday and on Saturday, from 5:00 AM to 1:00 AM on Friday, and from 8:00 AM to midnight on Sunday (RTA timetable, read December 24, 2026).",
     },
     {
       question: "What is Salik and how much does it cost?",
